@@ -143,6 +143,6 @@ Billing equals the assigned doctor's consultation fee plus treatment cost, and a
 
 ## Author
 
-**[Your Name]** | [GitHub](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
+**[Rupesh Paliwal]** | [GitHub](https://github.com/Paliwal-rupesh) | [LinkedIn]( linkedin.com/in/rupesh-paliwal-406b06134)
 
 *Educational project using a synthetic dataset.*
