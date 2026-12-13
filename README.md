@@ -1,35 +1,31 @@
-# MediCore Healthcare Network: Healthcare Data Analytics
+# MediCore Healthcare Network: Hospital Management Analytics
 
-An end-to-end analysis of appointments, doctors, patients and billing for a fictional multi-specialty hospital network, built with **Python (Pandas, Matplotlib, Seaborn)**. The project turns four normalized tables into decision-ready findings for hospital management: where demand sits, where patients wait, where appointments are lost, and how billing, coverage and out-of-pocket costs are distributed.
+A data analytics project on a fictional multi-specialty hospital network, built with **Python (Pandas, Matplotlib, Seaborn)** in a Jupyter notebook. It joins four normalized tables (patients, doctors, appointments, medical records) and turns them into evidence-based answers for hospital management: where demand sits, where patients wait, where appointments are lost, and how billing, insurance coverage and out-of-pocket costs are distributed.
 
-> **Synthetic data notice:** all records are synthetic and created for education. They do not describe real patients, doctors or hospitals, and nothing here should be used to support clinical or operational decisions in a real setting.
+## Dashboard
 
----
+![MediCore monthly management dashboard, January to December 2025](MediCore_Dashboard.png)
 
-## Table of contents
-1. [Business context](#business-context)
-2. [Dashboard preview](#dashboard-preview)
-3. [Dataset](#dataset)
-4. [Repository structure](#repository-structure)
-5. [Workflow](#workflow)
-6. [Requirements covered](#requirements-covered)
-7. [Key findings](#key-findings)
-8. [KPI definitions](#kpi-definitions)
-9. [Data quality notes](#data-quality-notes)
-10. [Assumptions and limitations](#assumptions-and-limitations)
-11. [Privacy and ethics](#privacy-and-ethics)
+*Monthly management dashboard: six headline KPIs with sample sizes, monthly demand and billing, no-show rate by quarter, load and waiting time by hour, workload per doctor by department, and the split of billed amounts between insurance coverage and patient out-of-pocket. Billed amounts are not cash collected or profit.*
 
----
+## Contents
+1. [Project overview](#project-overview)
+2. [Dataset](#dataset)
+3. [Repository structure](#repository-structure)
+4. [Approach](#approach)
+5. [Business requirements covered](#business-requirements-covered)
+6. [Key findings](#key-findings)
+7. [KPI definitions](#kpi-definitions)
+8. [Data quality notes](#data-quality-notes)
+9. [Assumptions and limitations](#assumptions-and-limitations)
+10. [Privacy and ethics](#privacy-and-ethics)
+11. [Author](#author)
 
-## Business context
+## Project overview
 
-MediCore Healthcare Network wants an evidence-led view of patient demand, appointment efficiency, doctor workload, financial patterns and service use. Each analysis is framed as a stakeholder request (for example, the Department Planning Team, the Finance Controller or the COO), with a defined metric, a stated denominator, an interpretation, a recommendation to investigate or pilot, and the limits of what the data can show.
+Each analysis is written as a stakeholder request (for example the Department Planning Team, the Finance Controller or the COO) and follows the same pattern: a defined metric with a stated denominator, a chart or table, a short interpretation, a recommendation framed as something to investigate or pilot, and the limits of what the data can show.
 
-## Dashboard preview
-
-![MediCore monthly management dashboard, January to December 2025](images/MediCore_Dashboard.png)
-
-*Monthly management dashboard (requirement G06): six headline KPIs with sample sizes, monthly demand and billing, no-show rate by quarter, load and wait by hour, workload per doctor by department, and the split of billed amounts between insurance coverage and patient out-of-pocket. Synthetic data. Billed amounts are not cash collected or profit.*
+**Tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook, Excel.
 
 ## Dataset
 
@@ -46,61 +42,40 @@ One Excel workbook with four related sheets covering **January to December 2025*
 
 ## Repository structure
 
-> Adjust the names below to match your repository.
-
 ```
 .
 ├── README.md
-├── Hospital_Management_Analysis.ipynb        # full analysis notebook (runs top to bottom)
+├── Hospital_Management_Analysis.ipynb        # full analysis notebook
 ├── Healthcare_Data_Analytics_Dataset.xlsx    # source workbook (unchanged)
-├── images/
-│   └── MediCore_Dashboard.png                # dashboard shown in this README (G06)
-├── outputs/
-│   ├── Monthly_KPIs.xlsx / .csv              # monthly KPI table (F09)
-│   └── charts/                               # exported figures
-└── requirements.txt
+└── MediCore_Dashboard.png                    # dashboard image shown above
 ```
 
-## Workflow
+## Approach
 
-1. **Load and inspect** all four sheets: shapes, columns, dtypes, null patterns.
-2. **Validate** keys and joins: unique primary keys, no orphan foreign keys, row counts before and after every merge (`validate=` on each `merge`), and billing arithmetic.
-3. **Define** each KPI with an explicit denominator before calculating it.
-4. **Build analysis frames** with deliberate joins; assert that no rows are gained or lost.
-5. **Analyse and visualise** with groupby, crosstab/pivot, descriptive statistics and charts that carry sample sizes.
-6. **Interpret** patterns, separate observations from hypotheses, and state limitations.
-7. **Recommend** actions framed as investigations or pilots, not guaranteed fixes.
+1. **Load and inspect** all four sheets: shapes, columns, data types and null patterns.
+2. **Validate** keys and joins: unique primary keys, no orphan foreign keys, row counts before and after every merge (`validate=` on each `merge`), and the billing arithmetic.
+3. **Define** each KPI and its denominator before calculating it.
+4. **Analyse** with groupby, crosstab and pivot tables, descriptive statistics and correlation, using completed appointments for waits, durations, ratings and billing.
+5. **Visualise** with charts that carry sample sizes and a clear takeaway.
+6. **Interpret and recommend**, separating observations from hypotheses that need operational validation.
 
-## Requirements covered
+## Business requirements covered
 
-> Edit this table to match exactly what is in your notebook.
+61 stakeholder requirements across seven modules.
 
-| Module | Requirement | Topic |
-|---|---|---|
-| A. Demographics and demand | A01 | Patient demographic profile |
-| | A07 | Department demand ranking (visits vs unique patients) |
-| | A08 | Monthly and quarterly demand trend |
-| | A09 | City-by-age profile (small groups suppressed) |
-| | A10 | Registration cohorts and time to first visit |
-| B. Appointment operations | B06 | Completion rate by appointment type |
-| | B07 | Consultation duration by appointment type |
-| | B08 | Hour-of-day load vs waiting time |
-| D. Financial analytics | D01 | Monthly billing trend |
-| | D02 | Bill and treatment cost by department |
-| | D03 | Insurance coverage ratio |
-| F. Advanced analytics | F09 | Reusable monthly KPI table (exported) |
-| G. Executive reporting | G01 | Executive scorecard (8 KPIs) |
-| | G02 | Ranked issue brief |
-| | G03 | Staffing review proposal |
-| | G04 | Appointment-journey recommendations |
-| | G05 | Billing, coverage and out-of-pocket summary |
-| | G06 | Management dashboard |
-| | G07 | Department improvement proposal (General Medicine) |
-| | G08 | Privacy, synthetic data and limitations |
+| Module | Requirements |
+|---|---|
+| **A. Patient demographics and demand** | A01 patient profile, A02 demand by age group, A03 patients and visits by location, A04 first vs repeat visits, A05 chronic vs non-chronic use, A06 insurance mix, A07 department demand ranking, A08 monthly and quarterly demand, A09 city-by-age profile |
+| **B. Appointment operations** | B01 status KPIs, B03 outcomes by booking channel, B04 wait-time distribution and peaks, B06 completion by appointment type, B07 duration by appointment type, B09 weekday vs weekend, B10 follow-up profile, B11 ratings summary |
+| **C. Doctor and department performance** | C01 doctor workload, C02 department scorecard, C03 duration by specialty, C04 shift workload and waits, C05 doctor ratings with sample sizes, C06 demand vs wait matrix, C07 experience vs workload and ratings, C09 workload outliers, C10 shift demand trend |
+| **D. Financial analytics** | D01 monthly billing, D02 bill and treatment cost by department, D03 coverage ratio, D04 out-of-pocket by insurance type, D07 billing by treatment type, D08 high-bill review list, D09 coverage by payer, D10 consultation fee vs bill |
+| **E. Medical service patterns** | E01 diagnosis frequency, E02 test-ordering mix, E03 diagnosis by treatment, E04 recovery status, E05 admission rate and length of stay, E07 readmission flags, E08 service use by age and chronic flag, E09 test ordering by department, E10 prescription counts |
+| **F. Advanced analytics** | F01 merged analysis frame, F02 correlation heatmap, F03 channel, type and period outcomes, F04 factors linked to ratings, F05 month-by-department heatmap, F06 branch comparison, F07 demand and wait priority grid, F08 validation and QA log, F09 monthly KPI table |
+| **G. Executive reporting** | G01 scorecard, G02 ranked issue brief, G03 staffing review proposal, G04 appointment-journey recommendations, G05 financial summary, G06 management dashboard, G07 department improvement proposal, G08 privacy and limitations, G09 sponsor briefing |
 
 ## Key findings
 
-All figures are from the synthetic 2025 dataset.
+All figures come from the synthetic 2025 dataset.
 
 **Demand and completion**
 - 500 appointments were scheduled; 360 (72.0%) were completed, 62 cancelled (12.4%), 43 no-shows (8.6%) and 35 rescheduled (7.0%).
@@ -114,17 +89,17 @@ All figures are from the synthetic 2025 dataset.
 - Outcomes, waits and ratings are similar across booking channels, so channel-specific redesign is not supported by the data.
 
 **No-shows**
-- The no-show rate rose from 3.5% in Q1 to about 10% in Q2 to Q4 (a difference unlikely to be chance).
+- The no-show rate rose from 3.5% in Q1 to about 10% in Q2 to Q4, a difference unlikely to be chance.
 
 **Finance (billed amounts, not cash collected)**
 - Total billed: INR 1,391,550 across 360 completed visits (average INR 3,865).
 - Insurance covers 44.7% of billed amounts; patients are responsible for 55.3%.
-- Private, Employer and Government coverage ratios are almost identical (about 59 to 60%). Self-Pay patients are 24% of visits but 45% of out-of-pocket spend.
-- Monthly billing tracks completed-visit volume closely; the average bill stays within a narrow range.
-- Department bill differences come mainly from consultation fees, not treatment cost.
+- Private, Employer and Government coverage ratios are almost identical (about 59 to 60%). Self-Pay patients account for 24% of visits but 45% of out-of-pocket spend.
+- Monthly billing tracks completed-visit volume closely, and the average bill stays in a narrow range.
+- Differences in average bill between departments come mainly from consultation fees, not treatment cost.
 
 **Recommendations (to investigate or pilot)**
-1. Pilot appointment reminders (starting in Orthopedics and General Medicine) to address rising no-shows.
+1. Pilot appointment reminders, starting in Orthopedics and General Medicine, to address rising no-shows.
 2. Pilot a peak-hour booking rebalance in General Medicine, after confirming real doctor rosters.
 3. Review whether Self-Pay patients could benefit from coverage or payment support.
 
@@ -145,13 +120,11 @@ Billing equals the assigned doctor's consultation fee plus treatment cost, and a
 
 ## Data quality notes
 
-Checks run and issues found while validating the data:
-
-- All primary keys are unique; no orphan `Patient_ID` or `Doctor_ID`; medical records exist for exactly the completed appointments.
-- **92 of 500 appointments (18.4%) are dated before the patient's registration date.** Registration date is therefore not used as a reliable "start" date, and registration-cohort figures only count appointments on or after registration.
+- All primary keys are unique, there are no orphan `Patient_ID` or `Doctor_ID` values, and medical records exist for exactly the completed appointments.
+- **92 of 500 appointments (18.4%) are dated before the patient's registration date.** Registration date is therefore not treated as a reliable start date, and registration-based figures only count appointments on or after registration.
 - Doctor `Shift` labels do not line up with appointment times, so shift is not used as a roster.
-- `Test_Ordered` contains the text value `None` (119 records). Pandas reads this as missing by default; read the sheet with `keep_default_na=False` or treat it explicitly.
-- The `Patients` sheet contains an empty `Experience_Years` column that is not part of that sheet's data dictionary; it is ignored.
+- `Test_Ordered` contains the text value `None` (119 records). Pandas reads this as missing by default, so it is read with `keep_default_na=False` or handled explicitly.
+- The `Patients` sheet contains an empty `Experience_Years` column that is not part of that sheet's data dictionary and is ignored.
 - Wait time, duration and rating are blank for non-completed appointments by design; they are kept as nulls and never filled with zero.
 
 ## Assumptions and limitations
@@ -164,12 +137,12 @@ Checks run and issues found while validating the data:
 
 ## Privacy and ethics
 
-- All patient and doctor records are synthetic; there is no attempt to identify real individuals and the workbook must not be combined with external personal data.
+- All patient and doctor records are synthetic; there is no attempt to identify real individuals, and the workbook must not be combined with external personal data.
 - Results are reported at group level (department, city, insurance type, age band); individual doctors are not ranked or judged.
 - Diagnosis, recovery, readmission and similar fields are simulated categories, not clinical evidence. No treatment or clinical recommendations are made.
 
 ## Author
 
-**[Your Name]**: [GitHub profile](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
+**[Your Name]** | [GitHub](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
 
-*Educational project using a synthetic dataset. No license is implied for the dataset; add a license for your own code if you wish to share it.*
+*Educational project using a synthetic dataset.*
