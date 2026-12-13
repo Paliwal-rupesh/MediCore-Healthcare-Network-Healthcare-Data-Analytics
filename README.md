@@ -18,7 +18,6 @@ An end-to-end analysis of appointments, doctors, patients and billing for a fict
 9. [Data quality notes](#data-quality-notes)
 10. [Assumptions and limitations](#assumptions-and-limitations)
 11. [Privacy and ethics](#privacy-and-ethics)
-12. [How to reproduce](#how-to-reproduce)
 
 ---
 
@@ -168,30 +167,6 @@ Checks run and issues found while validating the data:
 - All patient and doctor records are synthetic; there is no attempt to identify real individuals and the workbook must not be combined with external personal data.
 - Results are reported at group level (department, city, insurance type, age band); individual doctors are not ranked or judged.
 - Diagnosis, recovery, readmission and similar fields are simulated categories, not clinical evidence. No treatment or clinical recommendations are made.
-
-## How to reproduce
-
-```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
-python -m venv .venv
-source .venv/bin/activate        # on Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook Hospital_Management_Analysis.ipynb
-```
-
-Place `Healthcare_Data_Analytics_Dataset.xlsx` in the same folder as the notebook and run all cells from top to bottom.
-
-**`requirements.txt`**
-```
-pandas
-numpy
-matplotlib
-seaborn
-openpyxl
-scipy        # optional: used for significance checks inside try/except blocks
-jupyter
-```
 
 ## Author
 
